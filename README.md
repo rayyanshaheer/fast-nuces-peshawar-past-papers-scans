@@ -9,8 +9,7 @@ Sibling repository storing **compressed original exam scans** (`max 2000 px`, JP
 
 ## Auto-Queue OCR (How New Scans Are Processed)
 Contributors run [`exam-ocr-pipeline`](https://github.com/rayyanshaheer/exam-ocr-pipeline) (no local `./input` folder needed):
-- **Cloud GPU (Colab / Kaggle, highest accuracy):** auto-selects **`qwen3-vl` Instruct** (`qwen3-vl:32b-instruct` on A100/G4, `30b-a3b-instruct` on L4, `8b-instruct` on T4) — used for `655 / 671` papers in the archive.
-- **Local Docker / PC:** auto-selects **`qwen2.5vl:3b`** (CPU) or **`qwen2.5vl:7b`** (≥5.25 GB usable VRAM), overridable via `--model qwen3-vl:...`.
+- **All OCR workers (Colab/Kaggle & local Docker/PC)** auto-select **`qwen3-vl` Instruct**: **`qwen3-vl:32b-instruct`** (≥38 GB VRAM), **`qwen3-vl:30b-a3b-instruct`** (≥22 GB), **`qwen3-vl:8b-instruct`** (≥5.25 GB usable VRAM), or **`qwen3-vl:4b-instruct`** (CPU / smaller GPUs).
 - Pending papers are detected automatically by comparing this repo's Git tree against the archive repo's live **`index` branch** `data/catalog.json`.
 
 ## Contributing New Scans
